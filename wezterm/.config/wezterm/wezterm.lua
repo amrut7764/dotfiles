@@ -40,8 +40,12 @@ if wezterm.config_builder then
   config = wezterm.config_builder()
 end
 
+-- Force CGL/Metal fallback path instead of EGL
+config.prefer_egl = false
+
 -- Start tmux when opening WezTerm
-config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/tmux new -As base -f ~/.config/.tmux.conf" }
+-- config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/tmux new -As base -f ~/.config/.tmux.conf" }
+config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/herdr" }
 
 -- Skip closing confirmation when tmux is running
 config.skip_close_confirmation_for_processes_named = { "tmux" }

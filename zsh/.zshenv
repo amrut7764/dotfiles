@@ -26,7 +26,7 @@ fi
 export GPG_TTY=$(tty)
 
 # ---------- Starship ----------
-export STARSHIP_CONFIG="$ZDOTDIR/starship.toml"
+export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
 # ---------- PATH ----------
 # Personal binaries/scripts
