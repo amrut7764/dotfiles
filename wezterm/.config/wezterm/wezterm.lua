@@ -28,9 +28,15 @@ wezterm.on("toggle-ligatures", toggle_ligatures)
 -- Returns color scheme dependant on operating system theme setting (dark/light)
 local function color_scheme_for_appearance(appearance)
   if appearance:find("Dark") then
-    return "Tokyo Night"
+    return "Gruvbox dark, medium (base16)"
+    --return "Tokyo Night"
+    --return "Catppuccin Mocha"
+    --return "rose-pine"
   else
-    return "Tokyo Night Day"
+    return "Gruvbox light, medium (base16)"
+    --return "Tokyo Ligh Day"
+    --return "Catppuccin Latte"
+    --return "rose-pine-dawn"
   end
 end
 
@@ -44,8 +50,8 @@ end
 config.prefer_egl = false
 
 -- Start tmux when opening WezTerm
--- config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/tmux new -As base -f ~/.config/.tmux.conf" }
-config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/herdr" }
+config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/tmux new -As base -f ~/.config/.tmux.conf" }
+-- config.default_prog = { "/bin/zsh", "-l", "-c", "--", "/opt/homebrew/bin/herdr" }
 
 -- Skip closing confirmation when tmux is running
 config.skip_close_confirmation_for_processes_named = { "tmux" }
@@ -77,7 +83,7 @@ config.window_padding = {
 config.background = {
   {
     source = {
-      File = "/Users/" .. os.getenv("USER") .. "/.config/wezterm/dark-desert.jpg",
+      File = wezterm.config_dir .. "/dark-desert.jpg",
     },
     hsb = {
       hue = 1.0,
